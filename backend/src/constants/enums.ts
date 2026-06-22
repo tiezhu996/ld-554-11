@@ -25,6 +25,20 @@ export const TransactionCategory = {
   OTHER: 'OTHER'
 } as const;
 
+export const LeaveType = {
+  ANNUAL: 'ANNUAL',
+  SICK: 'SICK',
+  PERSONAL: 'PERSONAL',
+  MATERNITY: 'MATERNITY',
+  OTHER: 'OTHER'
+} as const;
+
+export const LeaveRequestStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const;
+
 export const UserRole = {
   OWNER: 'OWNER',
   MANAGER: 'MANAGER',
@@ -35,4 +49,6 @@ export type EmployeeStatusValue = (typeof EmployeeStatus)[keyof typeof EmployeeS
 export type ShiftTypeValue = (typeof ShiftType)[keyof typeof ShiftType];
 export type TransactionTypeValue = (typeof TransactionType)[keyof typeof TransactionType];
 export type TransactionCategoryValue = (typeof TransactionCategory)[keyof typeof TransactionCategory];
+export type LeaveTypeValue = (typeof LeaveType)[keyof typeof LeaveType];
+export type LeaveRequestStatusValue = (typeof LeaveRequestStatus)[keyof typeof LeaveRequestStatus];
 export type UserRoleValue = (typeof UserRole)[keyof typeof UserRole];

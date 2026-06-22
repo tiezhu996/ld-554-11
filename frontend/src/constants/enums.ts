@@ -58,4 +58,32 @@ export const UserRole = {
   EMPLOYEE: 'EMPLOYEE'
 } as const;
 
+export const LeaveType = {
+  ANNUAL: 'ANNUAL',
+  SICK: 'SICK',
+  PERSONAL: 'PERSONAL',
+  MATERNITY: 'MATERNITY',
+  OTHER: 'OTHER'
+} as const;
+
+export const LeaveTypeLabel = {
+  [LeaveType.ANNUAL]: '年假',
+  [LeaveType.SICK]: '病假',
+  [LeaveType.PERSONAL]: '事假',
+  [LeaveType.MATERNITY]: '产假',
+  [LeaveType.OTHER]: '其他'
+} as const;
+
+export const LeaveRequestStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const;
+
+export const LeaveRequestStatusLabel = {
+  [LeaveRequestStatus.PENDING]: '待审批',
+  [LeaveRequestStatus.APPROVED]: '已通过',
+  [LeaveRequestStatus.REJECTED]: '已驳回'
+} as const;
+
 export type UserRoleValue = (typeof UserRole)[keyof typeof UserRole];

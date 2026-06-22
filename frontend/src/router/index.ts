@@ -4,6 +4,7 @@ import { employeeRoutes } from './routes/employees';
 import { scheduleRoutes } from './routes/schedule';
 import { financeRoutes } from './routes/finance';
 import { storeRoutes } from './routes/stores';
+import { leaveRoutes } from './routes/leave';
 import { setupGuards } from './guards';
 
 const router = createRouter({
@@ -14,6 +15,7 @@ const router = createRouter({
     ...dashboardRoutes,
     ...employeeRoutes,
     ...scheduleRoutes,
+    ...leaveRoutes,
     ...financeRoutes,
     ...storeRoutes
   ]

@@ -4,6 +4,7 @@ import { Shift } from './shift.model.js';
 import { Transaction } from './transaction.model.js';
 import { User } from './user.model.js';
 import { AuditLog } from './audit-log.model.js';
+import { LeaveRequest } from './leave-request.model.js';
 
 Store.hasMany(Employee, { foreignKey: 'storeId' });
 Employee.belongsTo(Store, { foreignKey: 'storeId' });
@@ -25,4 +26,10 @@ User.belongsTo(Employee, { foreignKey: 'employeeId' });
 User.belongsTo(Store, { foreignKey: 'storeId' });
 AuditLog.belongsTo(User, { foreignKey: 'operatorId' });
 
-export { Employee, Store, Shift, Transaction, User, AuditLog };
+Employee.hasMany(LeaveRequest, { foreignKey: 'employeeId' });
+LeaveRequest.belongsTo(Employee, { foreignKey: 'employeeId' });
+Store.hasMany(LeaveRequest, { foreignKey: 'storeId' });
+LeaveRequest.belongsTo(Store, { foreignKey: 'storeId' });
+LeaveRequest.belongsTo(Employee, { as: 'approver', foreignKey: 'approvedBy' });
+
+export { Employee, Store, Shift, Transaction, User, AuditLog, LeaveRequest };

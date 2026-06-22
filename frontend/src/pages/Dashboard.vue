@@ -11,7 +11,7 @@
         <el-button :icon="User">员工入职</el-button>
       </el-button-group>
     </div>
-    <div class="grid cols-3">
+    <div class="grid cols-4">
       <div class="panel metric" v-for="item in metrics" :key="item.label">
         <span>{{ item.label }}</span>
         <strong>{{ item.value }}</strong>
@@ -42,6 +42,7 @@ const summary = ref<any>({});
 const metrics = computed(() => [
   { label: '员工总数', value: summary.value.metrics?.employeeCount ?? 0 },
   { label: '在职员工', value: summary.value.metrics?.activeEmployees ?? 0 },
+  { label: '待审请假', value: summary.value.metrics?.pendingLeaveRequests ?? 0 },
   { label: '待审核财务', value: summary.value.metrics?.pendingTransactions ?? 0 }
 ]);
 const attendance = computed(() => summary.value.attendance ?? { checkedIn: 0, total: 1 });

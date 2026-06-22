@@ -24,5 +24,11 @@ export const permissions = {
     create: [UserRole.OWNER],
     update: [UserRole.OWNER, UserRole.MANAGER],
     delete: [UserRole.OWNER]
+  },
+  leaveRequests: {
+    read: [UserRole.OWNER, UserRole.MANAGER, UserRole.EMPLOYEE],
+    create: [UserRole.OWNER, UserRole.MANAGER, UserRole.EMPLOYEE],
+    approve: [UserRole.OWNER, UserRole.MANAGER],
+    delete: [UserRole.OWNER]
   }
 } as const;

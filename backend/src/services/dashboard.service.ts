@@ -1,13 +1,14 @@
 import { fn, col, literal } from 'sequelize';
-import { Employee, Shift, Store, Transaction } from '../models/index.js';
-import { EmployeeStatus, TransactionType } from '../constants/enums.js';
+import { Employee, Shift, Store, Transaction, LeaveRequest } from '../models/index.js';
+import { EmployeeStatus, TransactionType, LeaveRequestStatus } from '../constants/enums.js';
 
 export async function getDashboardSummary() {
-  const [employeeCount, activeEmployees, pendingShifts, pendingTransactions] = await Promise.all([
+  const [employeeCount, activeEmployees, pendingShifts, pendingTransactions, pendingLeaveRequests] = await Promise.all([
     Employee.count(),
     Employee.count({ where: { status: EmployeeStatus.ACTIVE } }),
     Shift.count({ where: { status: 'PENDING' } }),
-    Transaction.count({ where: { reviewed: false } })
+    Transaction.count({ where: { reviewed: false } }),
+    LeaveRequest.count({ where: { status: LeaveRequestStatus.PENDING } })
   ]);
 
   const monthlyFinance = await Transaction.findAll({
@@ -30,13 +31,14 @@ export async function getDashboardSummary() {
   });
 
   return {
-    metrics: { employeeCount, activeEmployees, pendingShifts, pendingTransactions },
+    metrics: { employeeCount, activeEmployees, pendingShifts, pendingTransactions, pendingLeaveRequests },
     monthlyFinance,
     topStores,
     attendance: { checkedIn: await Shift.count({ where: { status: 'CHECKED_IN' } }), total: await Shift.count() },
     todos: [
       { title: '待确认排班', count: pendingShifts },
       { title: '待审核财务记录', count: pendingTransactions },
+      { title: '待审请假', count: pendingLeaveRequests },
       { title: '试用期员工', count: await Employee.count({ where: { status: EmployeeStatus.ON_PROBATION } }) }
     ]
   };

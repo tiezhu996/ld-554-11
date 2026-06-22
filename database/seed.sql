@@ -40,3 +40,7 @@ INSERT INTO transactions (type, category, amount, description, related_employee_
 ('EXPENSE', 'SALARY', 9800.00, '试用期员工工资', 3, 1, CURDATE(), '/receipts/salary-003.pdf', FALSE),
 ('EXPENSE', 'RENT', 18000.00, '城西社区店月租', NULL, 2, CURDATE(), '/receipts/rent-002.pdf', TRUE),
 ('INCOME', 'SALES', 14600.00, '城西社区店日销售收入', NULL, 2, CURDATE(), '/receipts/sales-002.jpg', TRUE);
+
+INSERT INTO leave_requests (employee_id, type, start_date, end_date, reason, status, approved_by, approved_at, store_id) VALUES
+(3, 'SICK', DATE_ADD(CURDATE(), INTERVAL 2 DAY), DATE_ADD(CURDATE(), INTERVAL 3 DAY), '身体不适需休息', 'PENDING', NULL, NULL, 1),
+(4, 'ANNUAL', DATE_ADD(CURDATE(), INTERVAL 5 DAY), DATE_ADD(CURDATE(), INTERVAL 7 DAY), '年假出行计划', 'APPROVED', 2, NOW(), 2);
